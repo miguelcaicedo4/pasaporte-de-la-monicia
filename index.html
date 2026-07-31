@@ -325,26 +325,28 @@
 </style>
 </head>
 <body>
-  <script type="module">
+ <script type="module">
+  // Import the functions you need from the SDKs you need
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-app.js";
-  import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-firestore.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
 
   // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
   const firebaseConfig = {
-    apiKey: "AIzaSyAbOVRy0cUPdeMIcr1_cIw7hwO-pFGrq4A",
-    authDomain: "pasaporte-de-la-monicia.firebaseapp.com",
-    projectId: "pasaporte-de-la-monicia",
-    storageBucket: "pasaporte-de-la-monicia.firebasestorage.app",
-    messagingSenderId: "952704081096",
-    appId: "1:952704081096:web:f05f92565e0ec4df2c59fd"
+    apiKey: "AIzaSyD50ceWkF86L5r-jmzKQrfjjrgSuQt79xg",
+    authDomain: "pasaporte-de-la-monicia-1950f.firebaseapp.com",
+    projectId: "pasaporte-de-la-monicia-1950f",
+    storageBucket: "pasaporte-de-la-monicia-1950f.firebasestorage.app",
+    messagingSenderId: "887872925386",
+    appId: "1:887872925386:web:a3ce9002eaa8c13fb68e33",
+    measurementId: "G-10PNQZZWTK"
   };
 
-  // Initialize Firebase + Firestore, and expose what the main script needs on window
+  // Initialize Firebase
   const app = initializeApp(firebaseConfig);
-  window.firebaseDb = getFirestore(app);
-  window.firebaseDoc = doc;
-  window.firebaseGetDoc = getDoc;
-  window.firebaseSetDoc = setDoc;
+  const analytics = getAnalytics(app);
 </script>
 <div class="wrap">
 
@@ -366,6 +368,7 @@
 
   <footer class="foot">
     Guardado en la nube — cualquiera con este link exacto puede ver y agregar lugares.
+    <button id="copyLinkBtn" type="button">Copiar link para compartir</button> ·
     <button id="resetBtn" type="button">Borrar pasaporte</button>
   </footer>
 </div>
@@ -508,67 +511,61 @@
   }
 
   // ---------- Storage ----------
+  function getListCode(){
+    const params = new URLSearchParams(window.location.search);
+    let code = params.get("lista");
+    if(!code){
+      // si no viene en la URL, intenta recordar el código de este navegador
+      try{ code = localStorage.getItem("passportListCode"); }catch(e){}
+    }
+    if(!code){
+      code = Math.random().toString(36).slice(2,8);
+    }
+    try{ localStorage.setItem("passportListCode", code); }catch(e){}
+    params.set("lista", code);
+    window.history.replaceState({}, "", "?" + params.toString());
+    return code;
+  }
+  const LIST_CODE = getListCode();
+
   async function loadData(){
     try{
-      const r = localStorage.getItem("restaurants");
-      state.restaurants = r ? JSON.parse(r) : [];
-    }catch(e){ state.restaurants = []; }
-    try{
-      const p = localStorage.getItem("profile");
-      state.profile = p ? JSON.parse(p) : { handle:"" };
-    }catch(e){ state.profile = { handle:"" }; }
+      const snap = await window.firebaseGetDoc(window.firebaseDoc(window.firebaseDb, "passports", LIST_CODE));
+      const data = snap.exists() ? snap.data() : {};
+      state.restaurants = data.restaurants ? JSON.parse(data.restaurants) : [];
+      state.profile = data.profile ? JSON.parse(data.profile) : { handle:"" };
+    }catch(e){
+      console.error("Pasaporte: error cargando datos de Firestore:", e);
+      state.restaurants = [];
+      state.profile = { handle:"" };
+      showToast("No se pudo conectar con la base de datos");
+    }
     state.loaded = true;
   }
 
   async function saveRestaurants(){
     try{
-      localStorage.setItem("restaurants", JSON.stringify(state.restaurants));
-    }catch(e){ showToast("No se pudo guardar — verifica tu conexión"); }
+      await window.firebaseSetDoc(
+        window.firebaseDoc(window.firebaseDb, "passports", LIST_CODE),
+        { restaurants: JSON.stringify(state.restaurants) }, { merge: true }
+      );
+    }catch(e){
+      console.error("Pasaporte: error guardando restaurantes en Firestore:", e);
+      showToast("No se pudo guardar — revisa la consola (F12)");
+    }
   }
 
   async function saveProfile(){
     try{
-      localStorage.setItem("profile", JSON.stringify(state.profile));
-    }catch(e){ showToast("No se pudo guardar el perfil"); }
+      await window.firebaseSetDoc(
+        window.firebaseDoc(window.firebaseDb, "passports", LIST_CODE),
+        { profile: JSON.stringify(state.profile) }, { merge: true }
+      );
+    }catch(e){
+      console.error("Pasaporte: error guardando perfil en Firestore:", e);
+      showToast("No se pudo guardar el perfil");
+    }
   }
-  function getListCode(){
-  const params = new URLSearchParams(window.location.search);
-  let code = params.get("lista");
-  if(!code){
-    code = Math.random().toString(36).slice(2,8);
-    params.set("lista", code);
-    window.history.replaceState({}, "", "?" + params.toString());
-  }
-  return code;
-}
-const LIST_CODE = getListCode();
-  async function loadData(){
-  try{
-    const snap = await window.firebaseGetDoc(window.firebaseDoc(window.firebaseDb, "passports", LIST_CODE));
-    const data = snap.exists() ? snap.data() : {};
-    state.restaurants = data.restaurants ? JSON.parse(data.restaurants) : [];
-    state.profile = data.profile ? JSON.parse(data.profile) : { handle:"" };
-  }catch(e){ state.restaurants = []; state.profile = { handle:"" }; }
-  state.loaded = true;
-}
-
-async function saveRestaurants(){
-  try{
-    await window.firebaseSetDoc(
-      window.firebaseDoc(window.firebaseDb, "passports", LIST_CODE),
-      { restaurants: JSON.stringify(state.restaurants) }, { merge: true }
-    );
-  }catch(e){ showToast("No se pudo guardar — verifica tu conexión"); }
-}
-
-async function saveProfile(){
-  try{
-    await window.firebaseSetDoc(
-      window.firebaseDoc(window.firebaseDb, "passports", LIST_CODE),
-      { profile: JSON.stringify(state.profile) }, { merge: true }
-    );
-  }catch(e){ showToast("No se pudo guardar el perfil"); }
-}
 
   // ---------- Rendering ----------
   function renderHandleRow(){
@@ -960,6 +957,14 @@ async function saveProfile(){
     $("#confirmOverlay").addEventListener("click", (e) => { if(e.target.id === "confirmOverlay") closeConfirm(); });
 
     $("#resetBtn").addEventListener("click", openResetConfirm);
+    $("#copyLinkBtn").addEventListener("click", async () => {
+      try{
+        await navigator.clipboard.writeText(window.location.href);
+        showToast("Link copiado");
+      }catch(e){
+        showToast("No se pudo copiar — copia la URL manualmente");
+      }
+    });
 
     $("#handleSaveBtn").addEventListener("click", async () => {
       state.profile.handle = $("#handleInput").value.trim().replace(/^@/,"");
