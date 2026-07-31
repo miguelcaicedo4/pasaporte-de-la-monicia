@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El pasaporte de la Monicia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Public+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#241A26;
+    --bg-deep:#1A1119;
+    --paper:#F6EEDD;
+    --paper-2:#EFE3C8;
+    --ink:#2B2118;
+    --ink-soft:#6E6152;
+    --cream:#F3E9D6;
+    --cream-soft:#BFAEA3;
+    --chili:#E8483A;
+    --chili-deep:#C43325;
+    --teal:#2FA39A;
+    --teal-deep:#1F786F;
+    --marigold:#F0A93B;
+    --plum-ink:#8A5580;
+    --indigo-ink:#6472A6;
+    --rose-ink:#C2547A;
+    --radius:18px;
+    --radius-sm:10px;
+    --shadow:0 14px 34px rgba(0,0,0,0.38);
+    --font-display:'Fraunces', serif;
+    --font-body:'Public Sans', -apple-system, sans-serif;
+    --font-mono:'Space Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(circle at 12% 8%, rgba(232,72,58,0.08), transparent 40%),
+      radial-gradient(circle at 88% 92%, rgba(47,163,154,0.08), transparent 40%),
+      var(--bg);
+    color:var(--cream);
+    font-family:var(--font-body);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:36px 20px 90px;}
+  a{color:inherit;}
+  button{font-family:inherit;cursor:pointer;}
+  :focus-visible{outline:2px solid var(--marigold);outline-offset:2px;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important;transition-duration:0.001ms !important;}
+  }
+
+
+
+  /* ---------- Header ---------- */
+  header.hero{margin-bottom:28px;}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--marigold);
+    margin:0 0 6px;
+  }
+  .brand{
+    font-family:var(--font-display);
+    font-optical-sizing:auto;
+    font-weight:600;
+    font-size:clamp(2.1rem,5vw,3.1rem);
+    margin:0 0 6px;
+    letter-spacing:-0.01em;
+  }
+  .tagline{
+    margin:0 0 16px;
+    color:var(--cream-soft);
+    font-size:15px;
+    max-width:46ch;
+  }
+  .handle-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .handle-pill{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--bg-deep);
+    border:1px solid rgba(243,233,214,0.14);
+    padding:6px 12px;border-radius:999px;
+    font-family:var(--font-mono);font-size:13px;
+    text-decoration:none;color:var(--cream);
+  }
+  .handle-pill:hover{border-color:var(--marigold);}
+  .icon-link-btn{
+    background:none;border:none;color:var(--cream-soft);
+    font-size:13px;text-decoration:underline;padding:4px;
+  }
+  .handle-form{display:none;align-items:center;gap:6px;margin-top:8px;}
+  .handle-form.visible{display:flex;}
+  .handle-form input{
+    background:var(--bg-deep);border:1px solid rgba(243,233,214,0.2);
+    color:var(--cream);padding:8px 10px;border-radius:var(--radius-sm);
+    font-family:var(--font-mono);font-size:13px;width:200px;
+  }
+
+
+
+
+  /* ---------- Toolbar ---------- */
+  .toolbar{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+    margin:26px 0 14px;
+  }
+  .search-input{
+    flex:1 1 220px;
+    background:var(--bg-deep);
+    border:1px solid rgba(243,233,214,0.14);
+    color:var(--cream);
+    padding:11px 14px;border-radius:var(--radius-sm);
+    font-size:14px;
+  }
+  .search-input::placeholder{color:var(--cream-soft);}
+  select.sort-select{
+    background:var(--bg-deep);
+    border:1px solid rgba(243,233,214,0.14);
+    color:var(--cream);padding:11px 12px;border-radius:var(--radius-sm);
+    font-size:13px;
+  }
+  .status-tabs{display:flex;gap:6px;background:var(--bg-deep);padding:4px;border-radius:999px;border:1px solid rgba(243,233,214,0.1);}
+  .status-tabs button{
+    background:none;border:none;color:var(--cream-soft);
+    padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;
+  }
+  .status-tabs button.active{background:var(--chili);color:#fff;}
+
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+  .chip{
+    background:transparent;border:1px solid rgba(243,233,214,0.22);
+    color:var(--cream-soft);padding:6px 13px;border-radius:999px;
+    font-size:12.5px;
+  }
+  .chip.active{background:var(--marigold);border-color:var(--marigold);color:var(--bg-deep);font-weight:700;}
+
+  .stats-bar{
+    display:flex;gap:18px;flex-wrap:wrap;margin-bottom:22px;
+    font-family:var(--font-mono);font-size:12.5px;color:var(--cream-soft);
+  }
+  .stats-bar b{color:var(--cream);font-size:14px;}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    border-radius:999px;border:1px solid transparent;
+    padding:10px 18px;font-size:13.5px;font-weight:700;
+    text-decoration:none;transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--chili);color:#fff;}
+  .btn-primary:hover{box-shadow:0 8px 18px rgba(232,72,58,0.35);}
+  .btn-visited{background:var(--teal);color:#fff;}
+  .btn-ghost{background:transparent;border-color:rgba(43,33,24,0.2);color:var(--ink-soft);}
+  .btn-ghost:hover{border-color:var(--ink);color:var(--ink);}
+  .btn-outline-light{background:transparent;border-color:rgba(243,233,214,0.3);color:var(--cream);}
+  .btn-danger{background:var(--chili-deep);color:#fff;}
+  .btn-small{padding:7px 12px;font-size:12px;}
+  .btn-full{width:100%;}
+  .btn:disabled{opacity:0.5;cursor:not-allowed;}
+
+  /* ---------- Grid & Cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;}
+  .card{
+    position:relative;
+    background:var(--paper);color:var(--ink);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:18px 18px 16px;
+    overflow:visible;
+    animation:cardIn .35s ease both;
+  }
+  @keyframes cardIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;}
+  .card-icon-btns{display:flex;gap:4px;}
+  .icon-btn{
+    background:transparent;border:none;color:var(--ink-soft);
+    font-size:14px;padding:4px 6px;border-radius:6px;
+  }
+  .icon-btn:hover{background:rgba(43,33,24,0.08);color:var(--ink);}
+
+  .stamp{
+    font-family:var(--font-mono);
+    font-size:11px;letter-spacing:0.06em;text-transform:uppercase;
+    padding:7px 12px;border-radius:46% 54% 40% 60% / 48% 42% 58% 52%;
+    border:2px double currentColor;
+    transform:rotate(-7deg);
+    mix-blend-mode:multiply;
+    display:inline-block;
+    font-weight:700;
+  }
+  .stamp--chili{color:var(--chili-deep);}
+  .stamp--teal{color:var(--teal-deep);}
+  .stamp--marigold{color:#a5761f;}
+  .stamp--plum{color:var(--plum-ink);}
+  .stamp--indigo{color:var(--indigo-ink);}
+  .stamp--rose{color:var(--rose-ink);}
+
+  .card-name{font-family:var(--font-display);font-size:22px;margin:0 0 6px;line-height:1.15;}
+  .card-meta{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;}
+  .price-tag{
+    font-family:var(--font-mono);font-weight:700;font-size:13px;
+    background:var(--paper-2);padding:3px 9px;border-radius:6px;color:var(--ink);
+  }
+  .avg-price{font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);}
+  .card-notes{font-size:13.5px;color:var(--ink-soft);margin:0 0 12px;line-height:1.5;}
+
+  .perforation{position:relative;height:1px;margin:14px -18px 14px;border-top:2px dashed rgba(43,33,24,0.22);}
+  .notch{position:absolute;top:-8px;width:16px;height:16px;border-radius:50%;background:var(--bg);}
+  .notch-left{left:-8px;}
+  .notch-right{right:-8px;}
+
+  .location-strip{display:flex;align-items:flex-start;gap:6px;font-size:13px;color:var(--ink-soft);margin-bottom:14px;}
+  .location-strip .address{line-height:1.4;}
+
+  .actions-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+
+  .rating-block{margin-top:10px;}
+  .rating-live{display:flex;align-items:baseline;gap:3px;margin-bottom:6px;font-family:var(--font-mono);}
+  .rating-number{font-size:23px;font-weight:700;}
+  .rating-outof{font-size:12px;color:var(--ink-soft);}
+  .rating-hint{font-size:12.5px;color:var(--ink-soft);margin-bottom:6px;font-family:var(--font-mono);}
+  .rating-slider{
+    -webkit-appearance:none;appearance:none;
+    width:100%;height:8px;border-radius:999px;margin:4px 0 2px;
+    background:linear-gradient(to right, var(--chili), var(--marigold), var(--teal));
+    outline:none;cursor:pointer;
+  }
+  .rating-slider::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;
+    width:22px;height:22px;border-radius:50%;
+    background:var(--thumb-color, rgba(43,33,24,0.35));
+    border:3px solid var(--paper);box-shadow:0 1px 5px rgba(0,0,0,0.4);cursor:pointer;
+  }
+  .rating-slider::-moz-range-thumb{
+    width:22px;height:22px;border-radius:50%;border:3px solid var(--paper);
+    background:var(--thumb-color, rgba(43,33,24,0.35));box-shadow:0 1px 5px rgba(0,0,0,0.4);cursor:pointer;
+  }
+  .rating-slider::-moz-range-track{height:8px;border-radius:999px;background:linear-gradient(to right, var(--chili), var(--marigold), var(--teal));}
+  .rating-clear{margin-top:6px;}
+  .rating-note{font-size:12.5px;font-style:italic;color:var(--ink-soft);margin:8px 0 0;line-height:1.4;}
+  .review-toggle{margin-top:8px;}
+  .note-editor{margin-top:8px;}
+  .note-editor textarea{
+    width:100%;padding:9px 11px;border-radius:var(--radius-sm);
+    border:1px solid rgba(43,33,24,0.2);background:#fff;color:var(--ink);
+    font-family:var(--font-body);font-size:13px;resize:vertical;min-height:56px;
+  }
+  .note-editor-actions{display:flex;gap:8px;margin-top:8px;}
+
+  /* ---------- Empty state ---------- */
+  .empty-state{
+    text-align:center;padding:70px 20px;
+    border:1px dashed rgba(243,233,214,0.25);border-radius:var(--radius);
+  }
+  .empty-state .stamp-big{
+    font-family:var(--font-display);font-size:20px;
+    display:inline-block;border:2px double var(--chili);color:var(--chili);
+    padding:14px 22px;border-radius:50%;transform:rotate(-6deg);
+    mix-blend-mode:screen;margin-bottom:18px;
+  }
+  .empty-state h2{font-family:var(--font-display);font-size:24px;margin:0 0 8px;}
+  .empty-state p{color:var(--cream-soft);margin:0 0 20px;font-size:14px;}
+
+  /* ---------- Modal ---------- */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(20,13,20,0.6);
+    display:none;align-items:center;justify-content:center;padding:20px;z-index:50;
+    backdrop-filter:blur(2px);
+  }
+  .modal-overlay.visible{display:flex;animation:fadeIn .15s ease;}
+  @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+  .modal{
+    background:var(--paper);color:var(--ink);border-radius:var(--radius);
+    max-width:480px;width:100%;max-height:88vh;overflow-y:auto;
+    padding:26px 26px 22px;box-shadow:var(--shadow);
+    animation:modalIn .18s ease;
+  }
+  @keyframes modalIn{from{opacity:0;transform:scale(0.97) translateY(6px);}to{opacity:1;transform:scale(1) translateY(0);}}
+  .modal h2{font-family:var(--font-display);font-size:24px;margin:0 0 4px;}
+  .modal .modal-sub{font-size:13px;color:var(--ink-soft);margin:0 0 18px;}
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.04em;}
+  .field input[type=text], .field input[type=url], .field input[type=number], .field textarea{
+    width:100%;padding:10px 12px;border-radius:var(--radius-sm);
+    border:1px solid rgba(43,33,24,0.2);background:#fff;color:var(--ink);
+    font-family:var(--font-body);font-size:14px;
+  }
+  .field textarea{resize:vertical;min-height:60px;}
+  .price-tier-row{display:flex;gap:8px;}
+  .tier-btn{
+    flex:1;padding:9px 0;border-radius:var(--radius-sm);border:1px solid rgba(43,33,24,0.2);
+    background:#fff;font-family:var(--font-mono);font-weight:700;color:var(--ink-soft);
+  }
+  .tier-btn.active{background:var(--chili);border-color:var(--chili);color:#fff;}
+  .visited-check{display:flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:18px;}
+  .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:6px;}
+
+  .confirm-modal p{font-size:14px;color:var(--ink-soft);margin:0 0 20px;}
+
+  /* ---------- Toasts ---------- */
+  .toast-container{position:fixed;bottom:20px;right:20px;display:flex;flex-direction:column;gap:8px;z-index:60;}
+  .toast{
+    background:var(--bg-deep);border:1px solid rgba(243,233,214,0.15);
+    color:var(--cream);padding:11px 16px;border-radius:var(--radius-sm);
+    font-size:13.5px;box-shadow:var(--shadow);
+    animation:toastIn .2s ease;
+  }
+  @keyframes toastIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+  footer.foot{margin-top:50px;text-align:center;font-size:12px;color:var(--cream-soft);}
+  footer.foot button{background:none;border:none;color:var(--cream-soft);text-decoration:underline;font-size:12px;}
+  footer.foot button:hover{color:var(--marigold);}
+
+  .loading-state{text-align:center;padding:70px 20px;color:var(--cream-soft);font-family:var(--font-mono);font-size:13px;}
+
+  @media (max-width:520px){
+    .toolbar{flex-direction:column;align-items:stretch;}
+    .status-tabs{justify-content:space-between;}
+    .grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">Registra y visita lugares donde quieres comer</p>
+    <h1 class="brand">🍜 El pasaporte de la Monicia</h1>
+    <p class="tagline">Todos tus lugares favoritos organizados en un solo lugar.</p>
+    <div class="handle-row" id="handleRow"></div>
+    <div class="handle-form" id="handleForm">
+      <input type="text" id="handleInput" placeholder="usuario tiktok (no @)" maxlength="64">
+      <button class="btn btn-primary btn-small" id="handleSaveBtn">Guardar</button>
+      <button class="icon-link-btn" id="handleCancelBtn">Cancelar</button>
+    </div>
+  </header>
+
+  <div id="content">
+    <div class="loading-state">Sacando tu pasaporte…</div>
+  </div>
+
+  <footer class="foot">
+    Lista compartida — Cualquiera que tenga el enlace a esta página puede ver y agregar lugares.
+    <button id="resetBtn" type="button">Borrar pasaporte</button>
+  </footer>
+</div>
+
+<!-- Add / Edit Modal -->
+<div class="modal-overlay" id="formOverlay">
+  <div class="modal">
+    <h2 id="formTitle">Sella un nuevo lugar</h2>
+    <p class="modal-sub">Rellena la información — siempre puedes editarla después.</p>
+    <form id="restaurantForm">
+      <div class="field">
+        <label for="fName">Nombre del restaurante </label>
+        <input type="text" id="fName" required maxlength="80">
+      </div>
+      <div class="field">
+        <label for="fCategory">Tipo de cocina / categoría</label>
+        <input type="text" id="fCategory" list="categoryList" required maxlength="40" placeholder="ej. Tailandesa, Café y cafetería">
+        <datalist id="categoryList"></datalist>
+      </div>
+      <div class="field">
+        <label>Precio promedio por persona</label>
+        <div class="price-tier-row" id="tierRow"></div>
+      </div>
+      <div class="field">
+        <label for="fAvgPrice">Precio exacto (opcional, COP)</label>
+        <input type="number" id="fAvgPrice" min="0" step="1" placeholder="ej. 15000">
+      </div>
+      <div class="field">
+        <label for="fAddress">Dirección / barrio</label>
+        <input type="text" id="fAddress" maxlength="140" placeholder="ej. Calle 123 #45-67, Bogotá">
+      </div>
+      <div class="field">
+        <label for="fTiktok">Link del video de TikTok</label>
+        <input type="url" id="fTiktok" maxlength="300" placeholder="https://www.tiktok.com/@user/video/...">
+      </div>
+      <div class="field">
+        <label for="fNotes">Notas</label>
+        <textarea id="fNotes" maxlength="300" placeholder="El que tenia las hamburguesas de pollo..."></textarea>
+      </div>
+      <label class="visited-check">
+        <input type="checkbox" id="fVisited"> Ya fui
+      </label>
+      <div class="field" id="ratingField" style="display:none;">
+        <label>Calificación</label>
+        <div class="rating-live" id="formRatingLive"><span class="rating-number" id="formRatingNumber">5</span><span class="rating-outof">/10</span></div>
+        <input type="range" id="formRatingSlider" class="rating-slider" min="1" max="10" step="1" value="5">
+        <div class="field" style="margin-top:10px;">
+          <label for="fRatingNote">¿Por qué esa nota? (opcional)</label>
+          <textarea id="fRatingNote" maxlength="200" placeholder="ej. el ceviche estuvo increíble pero tardaron mucho"></textarea>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="formCancelBtn">Cancelar</button>
+        <button type="submit" class="btn btn-primary" id="formSubmitBtn">Agregar al pasaporte</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="modal-overlay" id="confirmOverlay">
+  <div class="modal confirm-modal">
+    <h2 id="confirmTitle">Quitar este sello?</h2>
+    <p id="confirmBody">Esto no se puede deshacer.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="confirmCancelBtn">Cancelar</button>
+      <button type="button" class="btn btn-danger" id="confirmOkBtn">Quitar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  // Set to false to make this a private list (only visible to whoever is
+  // signed in when they open it) instead of shared between everyone with the link.
+  const SHARED_DATA = true;
+
+  const CATEGORIES = ["Italiana", "Mexicana", "Japonesa", "China", "Coreana", "Tailandesa", "Vietnamita",
+"India", "Francesa", "Mediterránea", "Americana", "Parrilla / BBQ", "Mariscos", "Asador", "Pizza",
+"Hamburguesas", "Panadería y postres", "Café y cafetería", "Brunch", "Vegana y vegetariana", "Bar y tapas", "Otro"];
+
+  const PRICE_LABELS = ["$","$$","$$$","$$$$"];
+  const PRICE_DESC = ["Económico","Precio medio","Costoso","Muy costoso"];
+  const STAMP_CLASSES = ["stamp--chili","stamp--teal","stamp--marigold","stamp--plum","stamp--indigo","stamp--rose"];
+
+  let state = {
+    restaurants: [],
+    profile: { handle: "" },
+    filters: { search:"", category:"all", status:"all", sort:"recent" },
+    loaded:false
+  };
+  let editingId = null;
+  let pendingDeleteId = null;
+  let openNoteEditor = null; // id of the restaurant whose inline review box is expanded
+
+  const $ = (sel, root) => (root||document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root||document).querySelectorAll(sel));
+
+  function escapeHtml(str){
+    return String(str == null ? "" : str)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+
+  function stampClassFor(category){
+    let hash = 0;
+    for (let i=0;i<category.length;i++){ hash = (hash*31 + category.charCodeAt(i)) >>> 0; }
+    return STAMP_CLASSES[hash % STAMP_CLASSES.length];
+  }
+
+  function mapsUrl(address){
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(address);
+  }
+
+  function colorForRating(v){
+    // Interpolates through the page's own palette: chili (1) -> marigold (5.5) -> teal (10)
+    const stops = [
+      {p:1, c:[232,72,58]},   // --chili
+      {p:5.5, c:[240,169,59]}, // --marigold
+      {p:10, c:[47,163,154]}  // --teal
+    ];
+    const val = Math.max(1, Math.min(10, v));
+    const pair = val <= stops[1].p ? [stops[0], stops[1]] : [stops[1], stops[2]];
+    const t = (val - pair[0].p) / (pair[1].p - pair[0].p);
+    const rgb = pair[0].c.map((ch,i) => Math.round(ch + (pair[1].c[i]-ch)*t));
+    return "rgb(" + rgb.join(",") + ")";
+  }
+
+  function showToast(msg){
+    const container = $("#toastContainer");
+    const el = document.createElement("div");
+    el.className = "toast";
+    el.textContent = msg;
+    container.appendChild(el);
+    setTimeout(() => { el.style.transition = "opacity .25s ease"; el.style.opacity = "0"; setTimeout(()=>el.remove(), 260); }, 2400);
+  }
+
+  // ---------- Storage ----------
+  async function loadData(){
+    try{
+      const r = await window.storage.get("restaurants", SHARED_DATA);
+      state.restaurants = r && r.value ? JSON.parse(r.value) : [];
+    }catch(e){ state.restaurants = []; }
+    try{
+      const p = await window.storage.get("profile", SHARED_DATA);
+      state.profile = p && p.value ? JSON.parse(p.value) : { handle:"" };
+    }catch(e){ state.profile = { handle:"" }; }
+    state.loaded = true;
+  }
+
+  async function saveRestaurants(){
+    try{
+      const res = await window.storage.set("restaurants", JSON.stringify(state.restaurants), SHARED_DATA);
+      if(!res){ showToast("No se pudo guardar — verifica tu conexión"); }
+    }catch(e){ showToast("No se pudo guardar — verifica tu conexión"); }
+  }
+
+  async function saveProfile(){
+    try{
+      const res = await window.storage.set("profile", JSON.stringify(state.profile), SHARED_DATA);
+      if(!res){ showToast("No se pudo guardar el perfil"); }
+    }catch(e){ showToast("No se pudo guardar el perfil"); }
+  }
+
+  // ---------- Rendering ----------
+  function renderHandleRow(){
+    const row = $("#handleRow");
+    if(state.profile.handle){
+      row.innerHTML =
+        '<a class="handle-pill" href="https://www.tiktok.com/@' + encodeURIComponent(state.profile.handle) + '" target="_blank" rel="noopener noreferrer">📱 @' + escapeHtml(state.profile.handle) + '</a>' +
+        '<button class="icon-link-btn" id="editHandleBtn" type="button">edit</button>';
+    } else {
+      row.innerHTML = '<button class="icon-link-btn" id="editHandleBtn" type="button">+ Agrega tu usuario de TikTok</button>';
+    }
+    $("#editHandleBtn").addEventListener("click", () => {
+      $("#handleInput").value = state.profile.handle || "";
+      $("#handleForm").classList.add("visible");
+    });
+  }
+
+  function populateCategoryChips(){
+    const used = new Set(state.restaurants.map(r => r.category));
+    const cats = CATEGORIES.filter(c => used.has(c));
+    // include any custom categories not in the master list
+    state.restaurants.forEach(r => { if(!CATEGORIES.includes(r.category)) cats.push(r.category); });
+    const unique = Array.from(new Set(cats));
+    const row = $("#chipRow");
+    if(!row) return;
+    let html = '<button class="chip ' + (state.filters.category==="all"?"active":"") + '" data-cat="all">Todas</button>';
+    unique.forEach(c => {
+      html += '<button class="chip ' + (state.filters.category===c?"active":"") + '" data-cat="' + escapeHtml(c) + '">' + escapeHtml(c) + '</button>';
+    });
+    row.innerHTML = html;
+  }
+
+  function getFiltered(){
+    let list = state.restaurants.slice();
+    const f = state.filters;
+    if(f.status === "visited") list = list.filter(r => r.visited);
+    if(f.status === "want") list = list.filter(r => !r.visited);
+    if(f.category !== "all") list = list.filter(r => r.category === f.category);
+    if(f.search.trim()){
+      const q = f.search.trim().toLowerCase();
+      list = list.filter(r =>
+        (r.name||"").toLowerCase().includes(q) ||
+        (r.address||"").toLowerCase().includes(q) ||
+        (r.notes||"").toLowerCase().includes(q) ||
+        (r.category||"").toLowerCase().includes(q)
+      );
+    }
+    switch(f.sort){
+      case "price-asc": list.sort((a,b)=>(a.priceTier||0)-(b.priceTier||0)); break;
+      case "price-desc": list.sort((a,b)=>(b.priceTier||0)-(a.priceTier||0)); break;
+      case "name": list.sort((a,b)=>a.name.localeCompare(b.name)); break;
+      default: list.sort((a,b)=> new Date(b.addedAt) - new Date(a.addedAt));
+    }
+    return list;
+  }
+
+  function renderCard(r){
+    const stampClass = stampClassFor(r.category);
+    const priceLabel = PRICE_LABELS[(r.priceTier||1)-1] || "$";
+    const priceDesc = PRICE_DESC[(r.priceTier||1)-1] || "";
+    return (
+      '<article class="card" data-id="' + r.id + '">' +
+        '<div class="card-top">' +
+          '<span class="stamp ' + stampClass + '">' + escapeHtml(r.category) + '</span>' +
+          '<div class="card-icon-btns">' +
+            '<button class="icon-btn" data-action="edit" data-id="' + r.id + '" aria-label="Editar">✎</button>' +
+            '<button class="icon-btn" data-action="delete" data-id="' + r.id + '" aria-label="Eliminar">🗑</button>' +
+          '</div>' +
+        '</div>' +
+        '<h3 class="card-name">' + escapeHtml(r.name) + '</h3>' +
+        '<div class="card-meta">' +
+          '<span class="price-tag" title="' + priceDesc + '">' + priceLabel + '</span>' +
+          (r.avgPrice ? '<span class="avg-price">~$' + escapeHtml(String(r.avgPrice)) + '/persona</span>' : '') +
+        '</div>' +
+        (r.notes ? '<p class="card-notes">' + escapeHtml(r.notes) + '</p>' : '') +
+        '<div class="perforation"><span class="notch notch-left"></span><span class="notch notch-right"></span></div>' +
+        '<div class="location-strip"><span>📍</span><span class="address">' + escapeHtml(r.address || "No se ha agregado una dirección aún") + '</span></div>' +
+        '<div class="actions-row">' +
+          (r.address ? '<a class="btn btn-ghost btn-small" href="' + mapsUrl(r.address) + '" target="_blank" rel="noopener noreferrer">Mira como llegar↗</a>' : '') +
+          (r.tiktokUrl ? '<a class="btn btn-ghost btn-small" href="' + escapeHtml(r.tiktokUrl) + '" target="_blank" rel="noopener noreferrer">🎬 Video ↗</a>' : '') +
+        '</div>' +
+        '<button class="btn ' + (r.visited ? "btn-visited" : "btn-primary") + ' btn-full" data-action="toggle-visited" data-id="' + r.id + '">' +
+          (r.visited ? "✓ Ya fui" : "Marca si fuiste") +
+        '</button>' +
+        (r.visited ? renderStars(r) : '') +
+      '</article>'
+    );
+  }
+
+  function renderStars(r){
+    const rating = r.rating || 0;
+    const color = rating > 0 ? colorForRating(rating) : "";
+    const liveHtml = rating > 0
+      ? '<div class="rating-live"><span class="rating-number" style="color:' + color + ';">' + rating + '</span><span class="rating-outof">/10</span></div>'
+      : '<p class="rating-hint">Desliza para calificar →</p>';
+    const sliderHtml =
+      '<input type="range" class="rating-slider" min="1" max="10" step="1" value="' + (rating || 5) +
+      '" data-id="' + r.id + '" style="--thumb-color:' + (rating > 0 ? color : 'rgba(43,33,24,0.35)') + ';">';
+    const clearBtn = rating > 0
+      ? '<button type="button" class="btn btn-ghost btn-small rating-clear" data-action="clear-rating" data-id="' + r.id + '">Quitar calificación</button>'
+      : '';
+    const ratingBlock = '<div class="rating-block">' + liveHtml + sliderHtml + clearBtn + '</div>';
+
+    let reviewHtml = '';
+    if(rating > 0){
+      if(openNoteEditor === r.id){
+        reviewHtml =
+          '<div class="note-editor">' +
+            '<textarea class="note-textarea" data-id="' + r.id + '" maxlength="200" placeholder="¿por qué esa nota?">' + escapeHtml(r.ratingNote||'') + '</textarea>' +
+            '<div class="note-editor-actions">' +
+              '<button type="button" class="btn btn-primary btn-small" data-action="save-note" data-id="' + r.id + '">Guardar reseña</button>' +
+              '<button type="button" class="btn btn-ghost btn-small" data-action="cancel-note" data-id="' + r.id + '">Cancelar</button>' +
+            '</div>' +
+          '</div>';
+      } else if(r.ratingNote){
+        reviewHtml =
+          '<p class="rating-note">“' + escapeHtml(r.ratingNote) + '”</p>' +
+          '<button type="button" class="btn btn-ghost btn-small review-toggle" data-action="edit-note" data-id="' + r.id + '">✎ Editar reseña</button>';
+      } else {
+        reviewHtml = '<button type="button" class="btn btn-ghost btn-small review-toggle" data-action="edit-note" data-id="' + r.id + '">✎ Pon tu reseña</button>';
+      }
+    }
+
+    return ratingBlock + reviewHtml;
+  }
+
+  function renderContent(){
+    const content = $("#content");
+    const filtered = getFiltered();
+    const total = state.restaurants.length;
+    const visitedCount = state.restaurants.filter(r=>r.visited).length;
+
+    if(total === 0){
+      content.innerHTML =
+        '<div class="empty-state">' +
+          '<span class="stamp-big">VACIO</span>' +
+          '<h2>Tu pasaporte está vacío</h2>' +
+          '<p>Primero agrega un restaurante que encuentres en TikTok </p>' +
+          '<button class="btn btn-primary" id="emptyAddBtn">Agrega un lugar!</button>' +
+        '</div>';
+      $("#emptyAddBtn").addEventListener("click", () => openForm(null));
+      return;
+    }
+
+    let html = '';
+    html += '<div class="toolbar">' +
+      '<input type="text" class="search-input" id="searchInput" placeholder="Buscar por nombre, área, o nota…" value="' + escapeHtml(state.filters.search) + '">' +
+      '<div class="status-tabs" id="statusTabs">' +
+        '<button data-status="all" class="' + (state.filters.status==="all"?"active":"") + '">Todos</button>' +
+        '<button data-status="want" class="' + (state.filters.status==="want"?"active":"") + '">Quiero ir</button>' +
+        '<button data-status="visited" class="' + (state.filters.status==="visited"?"active":"") + '">Ya fui</button>' +
+      '</div>' +
+      '<select class="sort-select" id="sortSelect">' +
+        '<option value="recent"' + (state.filters.sort==="recent"?" selected":"") + '>Newest first</option>' +
+        '<option value="price-asc"' + (state.filters.sort==="price-asc"?" selected":"") + '>Precio: barato a caro</option>' +
+        '<option value="price-desc"' + (state.filters.sort==="price-desc"?" selected":"") + '>Precio: caro a barato</option>' +
+        '<option value="name"' + (state.filters.sort==="name"?" selected":"") + '>Nombre A–Z</option>' +
+      '</select>' +
+      '<button class="btn btn-primary" id="addBtn">+ Agregar lugar</button>' +
+    '</div>' +
+    '<div class="chip-row" id="chipRow"></div>' +
+    '<div class="stats-bar"><span><b>' + total + '</b> Guardados</span><span><b>' + visitedCount + '</b> Ya fui</span><span><b>' + (total-visitedCount) + '</b> Quiero ir</span></div>';
+
+    if(filtered.length === 0){
+      html += '<div class="empty-state"><h2>No hay ninguno aun :(</h2><p>Trata con un nuevo filtro o busqueda.</p></div>';
+    } else {
+      html += '<div class="grid">' + filtered.map(renderCard).join('') + '</div>';
+    }
+
+    content.innerHTML = html;
+    populateCategoryChips();
+
+    if(openNoteEditor){
+      const ta = document.querySelector('.note-textarea[data-id="' + openNoteEditor + '"]');
+      if(ta){ ta.focus(); const v = ta.value; ta.value=''; ta.value=v; }
+    }
+
+    $("#addBtn").addEventListener("click", () => openForm(null));
+    $("#searchInput").addEventListener("input", (e) => { state.filters.search = e.target.value; renderContent(); });
+    $("#sortSelect").addEventListener("change", (e) => { state.filters.sort = e.target.value; renderContent(); });
+    $$("#statusTabs button").forEach(btn => btn.addEventListener("click", () => { state.filters.status = btn.dataset.status; renderContent(); }));
+    $$("#chipRow .chip").forEach(chip => chip.addEventListener("click", () => { state.filters.category = chip.dataset.cat; renderContent(); }));
+
+    $$(".grid [data-action]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.id;
+        const action = btn.dataset.action;
+        if(action === "edit") openForm(state.restaurants.find(r=>r.id===id));
+        if(action === "delete") openConfirm(id);
+        if(action === "toggle-visited") toggleVisited(id);
+        if(action === "clear-rating") commitRating(id, 0);
+        if(action === "edit-note"){ openNoteEditor = id; renderContent(); }
+        if(action === "cancel-note"){ openNoteEditor = null; renderContent(); }
+        if(action === "save-note"){
+          const ta = document.querySelector('.note-textarea[data-id="' + id + '"]');
+          saveNote(id, ta ? ta.value.trim() : "");
+        }
+      });
+    });
+
+    $$(".grid .rating-slider").forEach(slider => {
+      slider.addEventListener("input", () => {
+        const val = parseInt(slider.value, 10);
+        const color = colorForRating(val);
+        slider.style.setProperty("--thumb-color", color);
+        const block = slider.closest(".rating-block");
+        let liveEl = block.querySelector(".rating-live");
+        const hintEl = block.querySelector(".rating-hint");
+        if(hintEl) hintEl.remove();
+        if(!liveEl){
+          liveEl = document.createElement("div");
+          liveEl.className = "rating-live";
+          liveEl.innerHTML = '<span class="rating-number"></span><span class="rating-outof">/10</span>';
+          block.insertBefore(liveEl, slider);
+        }
+        const numEl = liveEl.querySelector(".rating-number");
+        numEl.textContent = val;
+        numEl.style.color = color;
+      });
+      slider.addEventListener("change", () => {
+        commitRating(slider.dataset.id, parseInt(slider.value, 10));
+      });
+    });
+  }
+
+  function render(){
+    renderHandleRow();
+    renderContent();
+  }
+
+  // ---------- Actions ----------
+  async function toggleVisited(id){
+    const r = state.restaurants.find(x=>x.id===id);
+    if(!r) return;
+    r.visited = !r.visited;
+    renderContent();
+    await saveRestaurants();
+    showToast(r.visited ? "ya fui" : "volvio a la lista de quiero ir");
+  }
+
+  async function commitRating(id, value){
+    const r = state.restaurants.find(x=>x.id===id);
+    if(!r || !r.visited) return;
+    r.rating = value;
+    renderContent();
+    await saveRestaurants();
+  }
+
+  async function saveNote(id, note){
+    const r = state.restaurants.find(x=>x.id===id);
+    if(!r) return;
+    r.ratingNote = note;
+    openNoteEditor = null;
+    renderContent();
+    await saveRestaurants();
+    showToast("Reseña guardada");
+  }
+
+  async function deleteRestaurant(id){
+    state.restaurants = state.restaurants.filter(r => r.id !== id);
+    renderContent();
+    await saveRestaurants();
+    showToast("Sello eliminado");
+  }
+
+  async function upsertRestaurant(data, id){
+    if(id){
+      const idx = state.restaurants.findIndex(r=>r.id===id);
+      if(idx > -1) state.restaurants[idx] = Object.assign({}, state.restaurants[idx], data);
+    } else {
+      state.restaurants.push(Object.assign({
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2,7),
+        addedAt: new Date().toISOString()
+      }, data));
+    }
+    renderContent();
+    await saveRestaurants();
+    showToast(id ? "Cambios guardados" : "Agregado a tu pasaporte");
+  }
+
+  // ---------- Form modal ----------
+  function buildTierRow(selected){
+    const row = $("#tierRow");
+    row.innerHTML = PRICE_LABELS.map((label,i) =>
+      '<button type="button" class="tier-btn' + (selected===i+1?' active':'') + '" data-tier="' + (i+1) + '" title="' + PRICE_DESC[i] + '">' + label + '</button>'
+    ).join('');
+    $$(".tier-btn", row).forEach(b => b.addEventListener("click", () => {
+      $$(".tier-btn", row).forEach(x=>x.classList.remove("active"));
+      b.classList.add("active");
+    }));
+  }
+
+  function updateFormRatingDisplay(val){
+    const color = colorForRating(val);
+    $("#formRatingNumber").textContent = val;
+    $("#formRatingNumber").style.color = color;
+    $("#formRatingSlider").style.setProperty("--thumb-color", color);
+  }
+
+  function openForm(existing){
+    editingId = existing ? existing.id : null;
+    $("#formTitle").textContent = existing ? "Editar sello" : "Sella un nuevo lugar";
+    $("#formSubmitBtn").textContent = existing ? "Guardar cambios" : "Agregar al pasaporte";
+    $("#fName").value = existing ? existing.name : "";
+    $("#fCategory").value = existing ? existing.category : "";
+    $("#fAvgPrice").value = existing && existing.avgPrice ? existing.avgPrice : "";
+    $("#fAddress").value = existing ? (existing.address||"") : "";
+    $("#fTiktok").value = existing ? (existing.tiktokUrl||"") : "";
+    $("#fNotes").value = existing ? (existing.notes||"") : "";
+    $("#fVisited").checked = existing ? !!existing.visited : false;
+    buildTierRow(existing ? existing.priceTier : 2);
+    const initialRating = (existing && existing.rating) ? existing.rating : 5;
+    $("#formRatingSlider").value = initialRating;
+    updateFormRatingDisplay(initialRating);
+    $("#fRatingNote").value = existing ? (existing.ratingNote||"") : "";
+    $("#ratingField").style.display = $("#fVisited").checked ? "" : "none";
+    $("#formOverlay").classList.add("visible");
+    setTimeout(()=>$("#fName").focus(), 30);
+  }
+
+  function closeForm(){
+    $("#formOverlay").classList.remove("visible");
+    editingId = null;
+  }
+
+  function openConfirm(id){
+    pendingDeleteId = id;
+    const r = state.restaurants.find(x=>x.id===id);
+    $("#confirmTitle").textContent = "¿Quitar " + (r ? r.name : "este lugar") + "?";
+    $("#confirmBody").textContent = "Esto no se puede deshacer.";
+    $("#confirmOkBtn").textContent = "Quitar";
+    $("#confirmOkBtn").onclick = async () => { await deleteRestaurant(pendingDeleteId); closeConfirm(); };
+    $("#confirmOverlay").classList.add("visible");
+  }
+
+  function openResetConfirm(){
+    pendingDeleteId = null;
+    $("#confirmTitle").textContent = "¿Borrar todo el pasaporte?";
+    $("#confirmBody").textContent = "Esto elimina todos los restaurantes guardados para todos los usuarios de esta lista. Esto no se puede deshacer.";
+    $("#confirmOkBtn").textContent = "Restablecer pasaporte ";
+    $("#confirmOkBtn").onclick = async () => {
+      state.restaurants = [];
+      renderContent();
+      await saveRestaurants();
+      showToast("Pasaporte borrado");
+      closeConfirm();
+    };
+    $("#confirmOverlay").classList.add("visible");
+  }
+
+  function closeConfirm(){
+    $("#confirmOverlay").classList.remove("visible");
+    pendingDeleteId = null;
+  }
+
+  // ---------- Wire up static elements ----------
+  function initStaticListeners(){
+    const catList = $("#categoryList");
+    catList.innerHTML = CATEGORIES.map(c => '<option value="' + escapeHtml(c) + '"></option>').join('');
+
+    $("#restaurantForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const tierBtn = $(".tier-btn.active");
+      const data = {
+        name: $("#fName").value.trim(),
+        category: $("#fCategory").value.trim() || "Otro",
+        priceTier: tierBtn ? parseInt(tierBtn.dataset.tier,10) : 2,
+        avgPrice: $("#fAvgPrice").value ? parseFloat($("#fAvgPrice").value) : null,
+        address: $("#fAddress").value.trim(),
+        tiktokUrl: $("#fTiktok").value.trim(),
+        notes: $("#fNotes").value.trim(),
+        visited: $("#fVisited").checked,
+        rating: $("#fVisited").checked ? parseFloat($("#formRatingRow").dataset.value || "0") : 0,
+        ratingNote: $("#fVisited").checked ? $("#fRatingNote").value.trim() : ""
+      };
+      if(!data.name) return;
+      const idBeingEdited = editingId;
+      closeForm();
+      await upsertRestaurant(data, idBeingEdited);
+    });
+    $("#fVisited").addEventListener("change", () => {
+      $("#ratingField").style.display = $("#fVisited").checked ? "" : "none";
+    });
+
+    $("#formCancelBtn").addEventListener("click", closeForm);
+    $("#formOverlay").addEventListener("click", (e) => { if(e.target.id === "formOverlay") closeForm(); });
+
+    $("#confirmCancelBtn").addEventListener("click", closeConfirm);
+    $("#confirmOverlay").addEventListener("click", (e) => { if(e.target.id === "confirmOverlay") closeConfirm(); });
+
+    $("#resetBtn").addEventListener("click", openResetConfirm);
+
+    $("#handleSaveBtn").addEventListener("click", async () => {
+      state.profile.handle = $("#handleInput").value.trim().replace(/^@/,"");
+      $("#handleForm").classList.remove("visible");
+      renderHandleRow();
+      await saveProfile();
+      showToast("Perfil guardado");
+    });
+    $("#handleCancelBtn").addEventListener("click", () => $("#handleForm").classList.remove("visible"));
+
+    document.addEventListener("keydown", (e) => {
+      if(e.key === "Escape"){ closeForm(); closeConfirm(); }
+    });
+  }
+
+  async function init(){
+    initStaticListeners();
+    await loadData();
+    render();
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
