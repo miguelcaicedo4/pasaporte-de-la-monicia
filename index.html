@@ -326,27 +326,25 @@
 </head>
 <body>
   <script type="module">
-  // Import the functions you need from the SDKs you need
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
+  import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-firestore.js";
 
   // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
   const firebaseConfig = {
     apiKey: "AIzaSyAbOVRy0cUPdeMIcr1_cIw7hwO-pFGrq4A",
     authDomain: "pasaporte-de-la-monicia.firebaseapp.com",
     projectId: "pasaporte-de-la-monicia",
     storageBucket: "pasaporte-de-la-monicia.firebasestorage.app",
     messagingSenderId: "952704081096",
-    appId: "1:952704081096:web:f05f92565e0ec4df2c59fd",
-    measurementId: "G-2W8FFPEJR6"
+    appId: "1:952704081096:web:f05f92565e0ec4df2c59fd"
   };
 
-  // Initialize Firebase
+  // Initialize Firebase + Firestore, and expose what the main script needs on window
   const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
+  window.firebaseDb = getFirestore(app);
+  window.firebaseDoc = doc;
+  window.firebaseGetDoc = getDoc;
+  window.firebaseSetDoc = setDoc;
 </script>
 <div class="wrap">
 
@@ -367,7 +365,7 @@
   </div>
 
   <footer class="foot">
-    Guardado en este navegador — si lo abres desde otro dispositivo, verás una lista vacía.
+    Guardado en la nube — cualquiera con este link exacto puede ver y agregar lugares.
     <button id="resetBtn" type="button">Borrar pasaporte</button>
   </footer>
 </div>
@@ -533,6 +531,44 @@
       localStorage.setItem("profile", JSON.stringify(state.profile));
     }catch(e){ showToast("No se pudo guardar el perfil"); }
   }
+  function getListCode(){
+  const params = new URLSearchParams(window.location.search);
+  let code = params.get("lista");
+  if(!code){
+    code = Math.random().toString(36).slice(2,8);
+    params.set("lista", code);
+    window.history.replaceState({}, "", "?" + params.toString());
+  }
+  return code;
+}
+const LIST_CODE = getListCode();
+  async function loadData(){
+  try{
+    const snap = await window.firebaseGetDoc(window.firebaseDoc(window.firebaseDb, "passports", LIST_CODE));
+    const data = snap.exists() ? snap.data() : {};
+    state.restaurants = data.restaurants ? JSON.parse(data.restaurants) : [];
+    state.profile = data.profile ? JSON.parse(data.profile) : { handle:"" };
+  }catch(e){ state.restaurants = []; state.profile = { handle:"" }; }
+  state.loaded = true;
+}
+
+async function saveRestaurants(){
+  try{
+    await window.firebaseSetDoc(
+      window.firebaseDoc(window.firebaseDb, "passports", LIST_CODE),
+      { restaurants: JSON.stringify(state.restaurants) }, { merge: true }
+    );
+  }catch(e){ showToast("No se pudo guardar — verifica tu conexión"); }
+}
+
+async function saveProfile(){
+  try{
+    await window.firebaseSetDoc(
+      window.firebaseDoc(window.firebaseDb, "passports", LIST_CODE),
+      { profile: JSON.stringify(state.profile) }, { merge: true }
+    );
+  }catch(e){ showToast("No se pudo guardar el perfil"); }
+}
 
   // ---------- Rendering ----------
   function renderHandleRow(){
@@ -871,7 +907,7 @@
   function openResetConfirm(){
     pendingDeleteId = null;
     $("#confirmTitle").textContent = "¿Borrar todo el pasaporte?";
-    $("#confirmBody").textContent = "Esto elimina todos los restaurantes guardados en este navegador. Esto no se puede deshacer.";
+    $("#confirmBody").textContent = "Esto elimina todos los restaurantes guardados para cualquiera que use este link. Esto no se puede deshacer.";
     $("#confirmOkBtn").textContent = "Restablecer pasaporte ";
     $("#confirmOkBtn").onclick = async () => {
       state.restaurants = [];
@@ -905,7 +941,7 @@
         tiktokUrl: $("#fTiktok").value.trim(),
         notes: $("#fNotes").value.trim(),
         visited: $("#fVisited").checked,
-        rating: $("#fVisited").checked ? parseFloat($("#formRatingRow").dataset.value || "0") : 0,
+        rating: $("#fVisited").checked ? parseInt($("#formRatingSlider").value, 10) : 0,
         ratingNote: $("#fVisited").checked ? $("#fRatingNote").value.trim() : ""
       };
       if(!data.name) return;
