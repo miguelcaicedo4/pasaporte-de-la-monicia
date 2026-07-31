@@ -325,6 +325,29 @@
 </style>
 </head>
 <body>
+  <script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyAbOVRy0cUPdeMIcr1_cIw7hwO-pFGrq4A",
+    authDomain: "pasaporte-de-la-monicia.firebaseapp.com",
+    projectId: "pasaporte-de-la-monicia",
+    storageBucket: "pasaporte-de-la-monicia.firebasestorage.app",
+    messagingSenderId: "952704081096",
+    appId: "1:952704081096:web:f05f92565e0ec4df2c59fd",
+    measurementId: "G-2W8FFPEJR6"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
 <div class="wrap">
 
   <header class="hero">
