@@ -344,7 +344,7 @@
   </div>
 
   <footer class="foot">
-    Lista compartida — Cualquiera que tenga el enlace a esta página puede ver y agregar lugares.
+    Guardado en este navegador — si lo abres desde otro dispositivo, verás una lista vacía.
     <button id="resetBtn" type="button">Borrar pasaporte</button>
   </footer>
 </div>
@@ -489,27 +489,25 @@
   // ---------- Storage ----------
   async function loadData(){
     try{
-      const r = await window.storage.get("restaurants", SHARED_DATA);
-      state.restaurants = r && r.value ? JSON.parse(r.value) : [];
+      const r = localStorage.getItem("restaurants");
+      state.restaurants = r ? JSON.parse(r) : [];
     }catch(e){ state.restaurants = []; }
     try{
-      const p = await window.storage.get("profile", SHARED_DATA);
-      state.profile = p && p.value ? JSON.parse(p.value) : { handle:"" };
+      const p = localStorage.getItem("profile");
+      state.profile = p ? JSON.parse(p) : { handle:"" };
     }catch(e){ state.profile = { handle:"" }; }
     state.loaded = true;
   }
 
   async function saveRestaurants(){
     try{
-      const res = await window.storage.set("restaurants", JSON.stringify(state.restaurants), SHARED_DATA);
-      if(!res){ showToast("No se pudo guardar — verifica tu conexión"); }
+      localStorage.setItem("restaurants", JSON.stringify(state.restaurants));
     }catch(e){ showToast("No se pudo guardar — verifica tu conexión"); }
   }
 
   async function saveProfile(){
     try{
-      const res = await window.storage.set("profile", JSON.stringify(state.profile), SHARED_DATA);
-      if(!res){ showToast("No se pudo guardar el perfil"); }
+      localStorage.setItem("profile", JSON.stringify(state.profile));
     }catch(e){ showToast("No se pudo guardar el perfil"); }
   }
 
@@ -850,7 +848,7 @@
   function openResetConfirm(){
     pendingDeleteId = null;
     $("#confirmTitle").textContent = "¿Borrar todo el pasaporte?";
-    $("#confirmBody").textContent = "Esto elimina todos los restaurantes guardados para todos los usuarios de esta lista. Esto no se puede deshacer.";
+    $("#confirmBody").textContent = "Esto elimina todos los restaurantes guardados en este navegador. Esto no se puede deshacer.";
     $("#confirmOkBtn").textContent = "Restablecer pasaporte ";
     $("#confirmOkBtn").onclick = async () => {
       state.restaurants = [];
